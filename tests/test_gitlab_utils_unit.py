@@ -278,7 +278,7 @@ def test_get_team_productivity_sums_member_stats(monkeypatch):
             "issues_closed": 1,
         },
     }
-    monkeypatch.setattr(productivity_utils, "get_user_productivity", lambda _c, m: responses[m])
+    monkeypatch.setattr(productivity_utils, "_get_user_productivity_optimized", lambda _c, m: responses[m])
 
     stats = productivity_utils.get_team_productivity(MagicMock(), "TeamX", ["alice", "bob", "carol"])
 
@@ -289,7 +289,8 @@ def test_get_team_productivity_sums_member_stats(monkeypatch):
     assert stats["total_mrs_merged"] == 3
     assert stats["total_issues_opened"] == 3
     assert stats["total_issues_closed"] == 3
-    assert [m["username"] for m in stats["member_stats"]] == ["alice", "carol"]
+    # Note: Order may vary due to parallel processing
+    assert {m["username"] for m in stats["member_stats"]} == {"alice", "carol"}
 
 
 def test_process_single_user_not_found(monkeypatch):

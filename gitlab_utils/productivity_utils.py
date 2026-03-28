@@ -388,3 +388,7 @@ def _get_user_productivity_fast(client, username):
     except Exception as e:
         print(f"Error fetching fast productivity for {username}: {e}")
         return None
+
+
+# Alias for backward compatibility and testing
+get_team_productivity = get_team_productivity_optimized

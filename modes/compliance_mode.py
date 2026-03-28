@@ -380,14 +380,6 @@ def render_batch_project_compliance_internal(gl_client):
         placeholder="https://gitlab.com/group/project1\n12345\n..."
     )
     
-    # Add speed optimization option
-    batch_mode = st.radio(
-        "Batch Processing Mode", 
-        options=["⚡ Fast (recent projects only)", "📊 Detailed (full analysis)"], 
-        horizontal=True,
-        key="batch_compliance_mode"
-    )
-
     if st.button("Run Batch Analysis", key="run_batch_btn"):
         lines = [line.strip() for line in project_input.splitlines() if line.strip()]
         if not lines:
