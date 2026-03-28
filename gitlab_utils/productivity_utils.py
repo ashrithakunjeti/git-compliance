@@ -22,9 +22,9 @@ def get_user_productivity(client, username):
         user_projects = projects.get_user_projects(client, user_id, username)
         all_projects = user_projects.get("all", [])
 
-        _, _, commit_stats = commits.get_user_commits(client, user_obj, all_projects)
-        _, mr_stats = merge_requests.get_user_mrs(client, user_id)
-        _, issue_stats = issues.get_user_issues(client, user_id)
+        all_commits, _, commit_stats = commits.get_user_commits(client, user_obj, all_projects)
+        user_mrs, mr_stats = merge_requests.get_user_mrs(client, user_id)
+        user_issues, issue_stats = issues.get_user_issues(client, user_id)
 
         return {
             "username": username,
@@ -34,6 +34,9 @@ def get_user_productivity(client, username):
             "mrs_merged": mr_stats.get("merged", 0),
             "issues_opened": issue_stats.get("opened", 0),
             "issues_closed": issue_stats.get("closed", 0),
+            "mrs_list": user_mrs,
+            "issues_list": user_issues,
+            "commits_list": all_commits
         }
     except Exception as e:
         print(f"Error fetching productivity for {username}: {e}")

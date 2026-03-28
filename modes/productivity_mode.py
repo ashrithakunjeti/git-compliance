@@ -208,6 +208,37 @@ def render_productivity_dashboard(client):
             c3.metric("MRs Merged", member_stats["mrs_merged"])
             c4.metric("Issues Opened", member_stats["issues_opened"])
             c5.metric("Issues Closed", member_stats["issues_closed"])
+
+            # Details Section - Organized into Expanders for a "neat" UI
+            st.markdown("---")
+            st.markdown("#### 📋 Detailed Activity Logs")
+
+            # 1. Commits Table
+            commits_list = member_stats.get("commits_list", [])
+            if commits_list:
+                with st.expander(f"💻 View Commits ({len(commits_list)})"):
+                    df_commits = pd.DataFrame(commits_list)
+                    cols = ["project_name", "message", "date", "time", "slot"]
+                    available_cols = [c for c in cols if c in df_commits.columns]
+                    st.dataframe(df_commits[available_cols], use_container_width=True)
+
+            # 2. Merge Requests Table
+            mrs_list = member_stats.get("mrs_list", [])
+            if mrs_list:
+                with st.expander(f"📥 View Merge Requests ({len(mrs_list)})"):
+                    df_mrs = pd.DataFrame(mrs_list)
+                    cols = ["title", "role", "state", "created_at"]
+                    available_cols = [c for c in cols if c in df_mrs.columns]
+                    st.dataframe(df_mrs[available_cols], use_container_width=True)
+
+            # 3. Issues Table
+            issues_list = member_stats.get("issues_list", [])
+            if issues_list:
+                with st.expander(f"⚠️ View Issues ({len(issues_list)})"):
+                    df_issues = pd.DataFrame(issues_list)
+                    cols = ["title", "state", "created_at"]
+                    available_cols = [c for c in cols if c in df_issues.columns]
+                    st.dataframe(df_issues[available_cols], use_container_width=True)
         else:
             st.warning(f"No activity found for {selected_member}.")
     else:
